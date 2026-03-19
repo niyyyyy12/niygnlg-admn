@@ -1,11 +1,24 @@
 import React from "react";
 import { downloadFullTree } from "../utils/downloadHelper";
 
-export default function FabMenu({ isOpen, toggleMenu }) {
+// PENTING: Tambahin setIsDownloading di dalam kurung kurawal props
+export default function FabMenu({ isOpen, toggleMenu, setIsDownloading }) {
   
-  // Fungsi bungkus biar menu otomatis nutup abis di-klik
   const handleDownload = (format) => {
-    downloadFullTree(format, () => toggleMenu(false));
+    // 1. Nyalain "Saklar Gaib" biar kotak oranye ngilang dari layar
+    setIsDownloading(true);
+
+    // 2. Kasih jeda waktu 300 milidetik buat React nge-render ulang layarnya jadi bersih
+    setTimeout(() => {
+      
+      // 3. Eksekusi fungsi download andalan lu
+      downloadFullTree(format, () => {
+         // 4. Ini adalah Callback (dieksekusi SETELAH download beres)
+         toggleMenu(false);         // Tutup menu Fab-nya
+         setIsDownloading(false);   // Matiin saklar gaibnya biar kotak oranye balik lagi!
+      });
+
+    }, 300);
   };
 
   return (
